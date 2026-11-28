@@ -254,6 +254,13 @@ def cambiar_password(
     usuario: dict = Depends(obtener_usuario_actual)
 ):
 
+    # Proteger la cuenta de demostración
+    if usuario["email"].lower() == "demo@enterpriseflow.com":
+        raise HTTPException(
+            status_code=403,
+            detail="No se permite cambiar la contraseña de la cuenta demo."
+        )
+
     with conectar() as conexion:
         with conexion.cursor() as cursor:
 
